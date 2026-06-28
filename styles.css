@@ -1,0 +1,308 @@
+/* Etsy Marketplace Insights Helper v3.0.0 */
+
+#emi-helper-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #ff6a2b;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0,0,0,.22);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  transition: transform .15s, box-shadow .15s;
+}
+
+#emi-helper-fab:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0,0,0,.28);
+}
+
+#emi-helper-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  width: 256px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(0,0,0,.14);
+  border: 1px solid #e5e5e5;
+  color: #1a1a1a;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+#emi-helper-panel .emi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  background: #fff8f4;
+  border-bottom: 1px solid #ede8e3;
+  cursor: move;
+  user-select: none;
+  font-weight: 700;
+  font-size: 12px;
+  color: #333;
+  letter-spacing: .1px;
+}
+
+#emi-helper-panel .emi-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#emi-helper-panel .emi-close {
+  border: none;
+  background: transparent;
+  color: #aaa;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+  border-radius: 4px;
+  transition: color .15s, background .15s;
+}
+
+#emi-helper-panel .emi-close:hover {
+  color: #555;
+  background: #f0ece8;
+}
+
+/* ── Tabs ── */
+#emi-helper-panel .emi-tabs {
+  display: flex;
+  border-bottom: 1px solid #ede8e3;
+  background: #fafafa;
+}
+
+#emi-helper-panel .emi-tab-btn {
+  flex: 1;
+  padding: 7px 4px;
+  border: none;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  transition: color .15s, border-bottom .15s;
+  border-bottom: 2px solid transparent;
+  letter-spacing: .2px;
+}
+
+#emi-helper-panel .emi-tab-btn:hover { color: #555; }
+
+#emi-helper-panel .emi-tab-btn.emi-tab-active {
+  color: #ff6a2b;
+  border-bottom: 2px solid #ff6a2b;
+  background: #fff;
+}
+
+/* ── Body / Pane ── */
+#emi-helper-panel .emi-body {
+  padding: 10px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#emi-helper-panel .emi-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  cursor: pointer;
+  line-height: 1.3;
+  border-bottom: 1px solid #f3f0ed;
+}
+
+#emi-helper-panel .emi-row:last-of-type { border-bottom: none; }
+
+#emi-helper-panel .emi-row span {
+  flex: 1;
+  color: #333;
+}
+
+#emi-helper-panel input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #ff6a2b;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ── Threshold grid ── */
+#emi-helper-panel .emi-thresholds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+#emi-helper-panel .emi-th-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#emi-helper-panel .emi-th-item label {
+  font-size: 11px;
+  color: #666;
+  font-weight: 600;
+}
+
+#emi-helper-panel .emi-th-item input {
+  width: 100%;
+  padding: 5px 6px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  text-align: center;
+  font-size: 13px;
+  box-sizing: border-box;
+  transition: border-color .15s;
+}
+
+#emi-helper-panel .emi-th-item input:focus,
+#emi-helper-panel input[type="number"]:focus {
+  outline: none;
+  border-color: #ff6a2b;
+  background: #fff;
+}
+
+/* ── Buttons ── */
+#emi-helper-panel .emi-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+  line-height: 1.2;
+}
+
+#emi-helper-panel .emi-btn:hover { opacity: .88; }
+#emi-helper-panel .emi-btn:active { transform: scale(.98); }
+#emi-helper-panel .emi-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+#emi-helper-panel .emi-btn-primary {
+  background: #ff6a2b;
+  color: #fff;
+  border: none;
+}
+
+#emi-helper-panel .emi-btn-secondary {
+  background: #fff;
+  color: #ff6a2b;
+  border: 1.5px solid #ff6a2b;
+}
+
+/* ── Batch textarea ── */
+#emi-helper-panel .emi-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 8px;
+  border-radius: 7px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  font-size: 12px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  resize: vertical;
+  color: #333;
+  transition: border-color .15s;
+  margin-top: 4px;
+}
+
+#emi-helper-panel .emi-textarea:focus {
+  outline: none;
+  border-color: #ff6a2b;
+  background: #fff;
+}
+
+/* ── Select ── */
+#emi-helper-panel .emi-select {
+  width: 100%;
+  padding: 5px 6px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  font-size: 12px;
+  color: #333;
+  cursor: pointer;
+}
+
+#emi-helper-panel .emi-select:focus {
+  outline: none;
+  border-color: #ff6a2b;
+}
+
+/* ── Batch status ── */
+#emi-helper-panel .emi-batch-status {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #555;
+  min-height: 16px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+/* ── Hint text ── */
+#emi-helper-panel .emi-hint {
+  font-size: 11px;
+  color: #999;
+  margin: 4px 0 2px;
+  line-height: 1.5;
+}
+
+/* ── Footer ── */
+#emi-helper-panel .emi-footer {
+  padding: 5px 12px 8px;
+  font-size: 11px;
+  color: #888;
+  text-align: center;
+  min-height: 18px;
+  border-top: 1px solid #f3f0ed;
+}
+
+#emi-helper-panel .emi-footer #emi-status { font-weight: 600; }
+
+/* ── Drag / select ── */
+.emi-noselect { user-select: none !important; }
+.emi-inline-anchor { white-space: nowrap !important; }
+
+/* ── CR Badges ── */
+.emi-badge {
+  display: inline-block !important;
+  margin-left: 8px !important;
+  padding: 2px 7px !important;
+  border-radius: 99px !important;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+  color: #111 !important;
+  border: 1px solid rgba(0,0,0,.07) !important;
+  box-shadow: none !important;
+  cursor: default !important;
+}
+
+.emi-good { background: #d9f7be !important; }
+.emi-warn { background: #fff1b8 !important; }
+.emi-bad  { background: #ffd8bf !important; }

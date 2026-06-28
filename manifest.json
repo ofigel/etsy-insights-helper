@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Etsy Marketplace Insights Helper",
+  "version": "3.1.0",
+  "description": "Competition Ratio + Etsy CVR badges, snapshot collector, and Batch keyword export for Etsy Marketplace Insights",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    },
+    "default_title": "Toggle Insights Helper panel"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.etsy.com/your/shops/*/marketplace-insights",
+        "https://www.etsy.com/your/shops/*/marketplace-insights/*",
+        "https://www.etsy.com/your/shops/*/marketplace-insights?*"
+      ],
+      "js": ["collector.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.etsy.com/your/shops/*/marketplace-insights",
+        "https://www.etsy.com/your/shops/*/marketplace-insights/*",
+        "https://www.etsy.com/your/shops/*/marketplace-insights?*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "tabs"
+  ]
+}

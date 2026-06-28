@@ -1,0 +1,12 @@
+# Packaged builds (attach to GitHub Releases instead of committing)
+*.zip
+
+# OS / editor junk
+.DS_Store
+__MACOSX/
+*.log
+
+# Internal/debug artifacts
+etsy_debug_*.json
+*_30d.csv
+batch_export_*.csv
