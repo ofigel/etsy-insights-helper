@@ -1,0 +1,184 @@
+{
+	"nodes": [
+		{
+			"id": "root",
+			"type": "file",
+			"file": "00-Map/Головна.md",
+			"x": -260,
+			"y": -80,
+			"width": 400,
+			"height": 200,
+			"color": "6"
+		},
+		{
+			"id": "moc-thoughts",
+			"type": "file",
+			"file": "00-Map/MOC — Дерево думок.md",
+			"x": 320,
+			"y": -420,
+			"width": 400,
+			"height": 200,
+			"color": "4"
+		},
+		{
+			"id": "moc-skills",
+			"type": "file",
+			"file": "00-Map/MOC — Дерево навичок.md",
+			"x": 320,
+			"y": 220,
+			"width": 400,
+			"height": 200,
+			"color": "5"
+		},
+		{
+			"id": "t-1",
+			"type": "file",
+			"file": "10-Thoughts/Дані без гіпотези — це шум.md",
+			"x": 900,
+			"y": -620,
+			"width": 400,
+			"height": 240
+		},
+		{
+			"id": "t-2",
+			"type": "file",
+			"file": "10-Thoughts/Інструмент дешевше купити, ніж написати — але не завжди.md",
+			"x": 900,
+			"y": -320,
+			"width": 400,
+			"height": 240
+		},
+		{
+			"id": "s-web",
+			"type": "file",
+			"file": "20-Skills/Веброзробка.md",
+			"x": 900,
+			"y": 120,
+			"width": 400,
+			"height": 220
+		},
+		{
+			"id": "s-js",
+			"type": "file",
+			"file": "20-Skills/JavaScript.md",
+			"x": 1480,
+			"y": 120,
+			"width": 400,
+			"height": 220
+		},
+		{
+			"id": "s-data",
+			"type": "file",
+			"file": "20-Skills/Аналіз даних.md",
+			"x": 900,
+			"y": 420,
+			"width": 400,
+			"height": 220
+		},
+		{
+			"id": "p-1",
+			"type": "file",
+			"file": "30-Projects/Insights Helper for Etsy.md",
+			"x": 1480,
+			"y": 420,
+			"width": 400,
+			"height": 220,
+			"color": "3"
+		},
+		{
+			"id": "note-howto",
+			"type": "text",
+			"text": "## Як користуватися полотном\n\nЦе **ручний** шар карти — тут ви розкладаєте вузли так, як вони лежать у вас у голові, а не так, як їх порахував алгоритм.\n\n- `Ctrl/Cmd + перетягнути файл` з бічної панелі — додати нотатку\n- Потягнути за край вузла — провести зв'язок\n- Колір вузла = стан: зелений `evergreen`, жовтий `growing`, сірий `seed`\n- Групи (`Ctrl/Cmd+G`) зручні для доменів навичок\n\nПолотно не замінює зв'язки `[[ ]]` у нотатках — воно показує **вибрану** проєкцію дерева. Джерело правди — поле `up` у frontmatter.",
+			"x": -260,
+			"y": 260,
+			"width": 400,
+			"height": 400,
+			"color": "2"
+		},
+		{
+			"id": "note-legend",
+			"type": "text",
+			"text": "# 🌳 Дерево думок і навичок\n\nЛіворуч — корінь, праворуч — гілки.\n\nВерхня половина: **як я думаю**.\nНижня половина: **що я вмію**.\n\nПроєкти (зелені) стоять збоку і підключаються до навичок — саме вони перетворюють рівень із самооцінки на доказ.",
+			"x": -260,
+			"y": -560,
+			"width": 400,
+			"height": 380,
+			"color": "6"
+		}
+	],
+	"edges": [
+		{
+			"id": "e1",
+			"fromNode": "root",
+			"fromSide": "right",
+			"toNode": "moc-thoughts",
+			"toSide": "left"
+		},
+		{
+			"id": "e2",
+			"fromNode": "root",
+			"fromSide": "right",
+			"toNode": "moc-skills",
+			"toSide": "left"
+		},
+		{
+			"id": "e3",
+			"fromNode": "moc-thoughts",
+			"fromSide": "right",
+			"toNode": "t-1",
+			"toSide": "left"
+		},
+		{
+			"id": "e4",
+			"fromNode": "moc-thoughts",
+			"fromSide": "right",
+			"toNode": "t-2",
+			"toSide": "left"
+		},
+		{
+			"id": "e5",
+			"fromNode": "moc-skills",
+			"fromSide": "right",
+			"toNode": "s-web",
+			"toSide": "left"
+		},
+		{
+			"id": "e6",
+			"fromNode": "moc-skills",
+			"fromSide": "right",
+			"toNode": "s-data",
+			"toSide": "left"
+		},
+		{
+			"id": "e7",
+			"fromNode": "s-web",
+			"fromSide": "right",
+			"toNode": "s-js",
+			"toSide": "left"
+		},
+		{
+			"id": "e8",
+			"fromNode": "s-js",
+			"fromSide": "bottom",
+			"toNode": "p-1",
+			"toSide": "top",
+			"label": "доказ рівня"
+		},
+		{
+			"id": "e9",
+			"fromNode": "s-data",
+			"fromSide": "right",
+			"toNode": "p-1",
+			"toSide": "left",
+			"label": "доказ рівня"
+		},
+		{
+			"id": "e10",
+			"fromNode": "t-2",
+			"fromSide": "bottom",
+			"toNode": "s-js",
+			"toSide": "top",
+			"label": "чому пишу сам"
+		}
+	]
+}
